@@ -30,7 +30,22 @@ void loop() {
             int angle = atoi(buffer);
 
             if (angle >= 0 && angle <= 180) {
-                servo.write(angle);
+
+              int step = 1;
+
+            while (currentAngle != angle) {
+
+              if (currentAngle < angle) {
+                currentAngle += step;
+          }
+          else {
+            currentAngle -= step;
+        }
+
+        servo.write(currentAngle);
+
+        delay(40);
+}
             }
 
             bufferIndex = 0;
